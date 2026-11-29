@@ -64,10 +64,6 @@ public class PanG2P {
 
         long startTime = isHelpOrVersion ? 0 : System.currentTimeMillis();
 
-        // Check if necessary tools are accessible
-        DependencyChecker dependencyChecker = new DependencyChecker();
-        dependencyChecker.check();
-
         int exitCode = cmd.execute(args);
         long endTime = System.currentTimeMillis();
 

@@ -65,8 +65,8 @@ public class KMCExecutor {
 
             try {
                 for (String ext : new String[]{".kmc_suf", ".kmc_pre"}) {
-                    Path target = Paths.get(basePath + ext);
-                    Path link = Paths.get(outputPrefix + ext);
+                    Path target = Paths.get(basePath + ext).toAbsolutePath().normalize();
+                    Path link = Paths.get(outputPrefix + ext).toAbsolutePath().normalize();
                     Files.deleteIfExists(link);
                     Files.createSymbolicLink(link, target);
                 }

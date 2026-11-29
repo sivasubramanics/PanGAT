@@ -1,9 +1,6 @@
 package edu.tamu.pg.pang2p.Plugins;
 
-import edu.tamu.pg.pang2p.Tasks.Cohort;
-import edu.tamu.pg.pang2p.Tasks.DirectoryStructure;
-import edu.tamu.pg.pang2p.Tasks.KmerCoverage;
-import edu.tamu.pg.pang2p.Tasks.ReadCounts;
+import edu.tamu.pg.pang2p.Tasks.*;
 import edu.tamu.pg.pang2p.Utils.HelperFunctions;
 import edu.tamu.pg.pang2p.Utils.Logger;
 import picocli.CommandLine;
@@ -81,6 +78,10 @@ public class Genotype implements Callable<Integer>, Runnable {
      * Executes the main workflow for sample k-mer coverage calculation and cohort aggregation.
      */
     private void executeGenotyping() throws IOException {
+        // Check if necessary tools are accessible
+        DependencyChecker dependencyChecker = new DependencyChecker();
+        dependencyChecker.check();
+
         DirectoryStructure dirs = new DirectoryStructure(baseDir);
         dirs.createDirectories();
 

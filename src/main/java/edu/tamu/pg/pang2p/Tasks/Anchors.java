@@ -87,6 +87,10 @@ public class Anchors implements Callable<Integer>, Runnable {
     }
 
     private void extractSingleCopyRegions(Path input, Path output, int kmerSize, int minCount, int minLength, int maxGap, int threads, boolean strict) throws IOException {
+        // Check if necessary tools are accessible
+        DependencyChecker dependencyChecker = new DependencyChecker();
+        dependencyChecker.check();
+
         validateInputs();
 
         List<Path> tempFastaFiles = new ArrayList<>();

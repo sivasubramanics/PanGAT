@@ -96,6 +96,9 @@ public class KmerCoverage implements Callable<Integer>, Runnable {
      * Main function to execute the KMC database generation and k-mer coverage analysis
      */
     public void calculateCoverage() throws IOException {
+        // Check if necessary tools are accessible
+        DependencyChecker dependencyChecker = new DependencyChecker();
+        dependencyChecker.check();
         sampleName = cleanSampleName(sampleName);
 
         Path outputDir = outputFile.toAbsolutePath().getParent();
