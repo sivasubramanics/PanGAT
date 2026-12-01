@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 public class KMCExecutor {
 
@@ -19,7 +20,15 @@ public class KMCExecutor {
         }
 
         Path parent = config.getOutputPrefix().getParent();
-        Path tmpDir = (parent == null) ? Path.of("tmp") : parent.resolve("tmp");
+        String prefixName = config.getOutputPrefix().getFileName() != null
+                ? config.getOutputPrefix().getFileName().toString()
+                : "kmc";
+        String safePrefix = prefixName.replaceAll("[^A-Za-z0-9._-]", "_");
+        String uniqueSuffix = safePrefix + "_" + System.currentTimeMillis() + "_" + UUID.randomUUID().toString().substring(0, 8);
+
+        Path tmpDir = (parent == null)
+                ? Path.of("tmp_" + uniqueSuffix)
+                : parent.resolve("tmp_" + uniqueSuffix);
         FileUtils.mkdir(tmpDir);
 
         String logFile = config.getOutputPrefix() + ".kmc.log";
