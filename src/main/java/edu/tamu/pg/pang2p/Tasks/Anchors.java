@@ -110,13 +110,16 @@ public class Anchors implements Callable<Integer>, Runnable {
                 throw new IllegalArgumentException("Output file must have .fasta or .fa or .fna extension.");
         }
 
+        int maxHeapGB = (int) Math.ceil(
+                Runtime.getRuntime().maxMemory() / (1024.0 * 1024 * 1024)
+        );
         KMCConfig kmcConfig = KMCConfig.builder()
                 .inputPath(input)
                 .outputPrefix(kmcPrefix)
                 .kmerSize(kmerSize)
                 .minCount(minCount)
-                .threads(threads)
-                .maxMemory((int) ((Runtime.getRuntime().maxMemory() / (1024.0 * 1024.0 * 1024.0))+1))
+                .threads(threads-1)
+                .maxMemory(maxHeapGB-1)
                 .build();
 
         Logger.info(CLASS_NAME, "Running KMC for genome: " + input.getFileName());
