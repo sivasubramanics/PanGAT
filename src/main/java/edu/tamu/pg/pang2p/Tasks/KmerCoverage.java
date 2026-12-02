@@ -105,13 +105,16 @@ public class KmerCoverage implements Callable<Integer>, Runnable {
         if (outputDir != null && !Files.exists(outputDir)) {
             Files.createDirectories(outputDir);
         }
-
+        int maxHeapGB = (int) Math.ceil(
+                Runtime.getRuntime().maxMemory() / (1024.0 * 1024 * 1024)
+        );
         HelperFunctions.printMemoryUsage("Before KMC run");
         KMCConfig kmcConfig = KMCConfig.builder()
                 .inputPaths(inputFiles)
                 .outputPrefix(outputDir.resolve(sampleName))
                 .kmerSize(kmerSize)
                 .threads(threads - 1)
+                .maxMemory(maxHeapGB - 1)
                 .minCount(1)
                 .build();
         KMCExecutor.run(kmcConfig);
